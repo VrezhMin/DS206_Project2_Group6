@@ -1,1 +1,44 @@
-# SQL Server container setup - in progress
+# DS 206 - Group Project 2 (Group 6)
+# Reproducible SQL Server instance for the ORDER_DDS database.
+#
+# Start (run from the repository root):
+#     docker compose -f docker/docker-compose.yml up -d --wait
+# On every start, init_db.sh runs the DDL scripts in infrastructure_initiation/
+# (they are idempotent, so existing data is kept). The container reports
+# "healthy" only after all of them succeeded.
+#
+# Stop:                    docker compose -f docker/docker-compose.yml down
+# Stop and delete all data: docker compose -f docker/docker-compose.yml down -v
+#
+# Password and port can be changed with environment variables
+# (MSSQL_SA_PASSWORD, MSSQL_PORT); keep sql_server_config.cfg in sync.
+name: ds206_group6
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    # SQL Server only ships an Intel (amd64) image. On Apple Silicon Macs,
+    # Docker Desktop runs it through Rosetta (Settings > General).
+    platform: linux/amd64
+    container_name: ds206_group6_sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-Group6_DS206_Pass}"
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql                          # database files survive restarts
+      - ../infrastructure_initiation:/infrastructure_initiation:ro
+      - ./init_db.sh:/init_db.sh:ro
+    entrypoint: ["/bin/bash", "/init_db.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/ddl_done"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
