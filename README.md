@@ -27,6 +27,7 @@ python -m pytest                                              # unit + integrati
 10. [Logging](#10-logging)
 11. [Testing](#11-testing)
 12. [Troubleshooting](#12-troubleshooting)
+13. [Power BI dashboard (extra credit)](#13-power-bi-dashboard-extra-credit)
 
 ---
 
@@ -461,3 +462,40 @@ set `KEEP_TEST_DB=1` to keep it for inspection.
 | Port 1433 already in use | Stop the other SQL Server container, or `MSSQL_PORT=1434 docker compose ... up -d` and `DB_PORT=1434 python main.py ...` |
 | `Login timeout expired` | The container is still starting; wait for `healthy` (`docker ps`). |
 | Start over with an empty database | `docker compose -f docker/docker-compose.yml down -v && docker compose -f docker/docker-compose.yml up -d --wait` |
+
+---
+
+## 13. Power BI dashboard (extra credit)
+
+`dashboard/group6_dashboard.pbix` imports `ORDER_DDS` (FactOrders and the nine dimension
+tables) through two Power Query parameters, `SqlServer` and `SqlDatabase`. The file
+already contains the loaded data, so it opens with every visual filled. To refresh it
+against your own container: run the pipeline, then in Power BI Desktop go to
+**Transform data → Edit parameters**, set `SqlServer` to `localhost,1433`, click
+**Refresh**, and sign in on the **Database** tab with the credentials from
+`sql_server_config.cfg`.
+
+| Page | Content |
+|---|---|
+| Sales Overview | Year / Category / Region slicers, Reset all slicers button, 4 cards, monthly sales vs. same month last year (line), sales by category (bar, shows the Category Tooltip on hover), sales by customer country and year (matrix) |
+| Customers & Employees | Year / Customer country slicers, Reset all slicers button, customer table (drill-through source), sales by employee (bar), sales by shipper (donut), orders placed vs. orders shipped per month (line) |
+| Customer Details | Drill-through page (right-click a customer → Drill through → Customer Details) with a Back button, Year / Category slicers, Reset all slicers button, 4 cards, order lines (table), sales by category (bar) |
+| Category Tooltip | Hidden tooltip page with 4 cards for the hovered category |
+
+**Model.** Every table keeps its key: `fact_order_sk` and the dimension surrogate keys
+from the DDS, plus `DimDate[date_id_pk_sk]` (YYYYMMDD). FactOrders links to DimDate
+through `order_date_id_fk_sk` (active) and `shipped_date_id_fk_sk` (inactive, used with
+`USERELATIONSHIP`). DimProducts links to DimCategories and DimSuppliers, and
+DimTerritories to DimRegion, through their natural keys. DimDate is a calendar for
+1996–1998 marked as the date table.
+
+**Measures.** All 28 measures are in the `KeyMeasures` table, in three display folders:
+
+| Folder | Measures |
+|---|---|
+| Base (8) | total sales, total quantity, order count, average order value, gross sales, discount amount, average discount %, total freight |
+| Date Intelligence (13) | YTD, QTD, MTD, previous year, YoY change, YoY %, previous-year YTD, previous month, MoM change, MoM %, rolling 3 months, running total at date level, orders shipped by ship date |
+| Calculate Filter (7) | discounted sales, late orders, late order %, unshipped orders, high-value orders (> 2,000), sales of discontinued products, sales in Gold regions |
+
+Expected values with no slicer selected: total sales 1,265,793.04, 830 orders,
+51,317 units, 37 late orders, 21 unshipped orders.
