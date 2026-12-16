@@ -1,0 +1,88 @@
+2026-12-16 15:51:43 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | pipeline | Run started for 1996-07-01 .. 1998-05-31
+2026-12-16 15:51:43 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | started (source=raw_data_source.xlsx, target=staging_raw_* (10 tables))
+2026-12-16 15:51:43 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Categories -> staging_raw_Categories: 8 rows
+2026-12-16 15:51:43 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Customers -> staging_raw_Customers: 91 rows
+2026-12-16 15:51:43 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Employees -> staging_raw_Employees: 9 rows
+2026-12-16 15:51:43 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | OrderDetails -> staging_raw_OrderDetails: 2155 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Orders -> staging_raw_Orders: 830 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Products -> staging_raw_Products: 77 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Region -> staging_raw_Region: 4 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Shippers -> staging_raw_Shippers: 3 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Suppliers -> staging_raw_Suppliers: 29 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | Territories -> staging_raw_Territories: 53 rows
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | load_staging_tables | succeeded: rows_read=3259, rows_inserted=3259, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Categories | rows_read=8, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Customers | rows_read=91, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Employees | rows_read=9, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_OrderDetails | rows_read=2155, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Orders | rows_read=830, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Products | rows_read=77, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Region | rows_read=4, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Shippers | rows_read=3, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Suppliers | rows_read=29, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | validate_staging_raw_Territories | rows_read=53, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_categories | started (source=staging_raw_Categories, target=DimCategories)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_categories | succeeded: rows_read=8, rows_inserted=8, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_region | started (source=staging_raw_Region, target=DimRegion)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_region | succeeded: rows_read=4, rows_inserted=4, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_shippers | started (source=staging_raw_Shippers, target=DimShippers)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_shippers | succeeded: rows_read=3, rows_inserted=3, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_suppliers | started (source=staging_raw_Suppliers, target=DimSuppliers)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_suppliers | succeeded: rows_read=29, rows_inserted=29, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_territories | started (source=staging_raw_Territories, target=DimTerritories)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_territories | succeeded: rows_read=53, rows_inserted=53, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_employees | started (source=staging_raw_Employees, target=DimEmployees)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_employees | succeeded: rows_read=9, rows_inserted=9, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_customers | started (source=staging_raw_Customers, target=DimCustomers)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_customers | succeeded: rows_read=91, rows_inserted=91, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_products | started (source=staging_raw_Products, target=DimProducts)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_dim_products | succeeded: rows_read=77, rows_inserted=77, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_fact | started (source=staging_raw_OrderDetails, target=FactOrders)
+2026-12-16 15:51:44 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_fact | succeeded: rows_read=2155, rows_inserted=2155, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:45 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_fact_error | started (source=staging_raw_OrderDetails, target=fact_error)
+2026-12-16 15:51:45 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | update_fact_error | succeeded: rows_read=2155, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:45 | INFO     | execution_id=e9e57322-6e35-462e-b9b3-6ba564fbdb78 | pipeline | Run finished: SUCCESS
+2026-12-16 15:51:45 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | pipeline | Run started for 1996-07-01 .. 1998-05-31
+2026-12-16 15:51:45 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | started (source=raw_data_source.xlsx, target=staging_raw_* (10 tables))
+2026-12-16 15:51:45 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Categories -> staging_raw_Categories: 8 rows
+2026-12-16 15:51:45 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Customers -> staging_raw_Customers: 91 rows
+2026-12-16 15:51:45 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Employees -> staging_raw_Employees: 9 rows
+2026-12-16 15:51:45 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | OrderDetails -> staging_raw_OrderDetails: 2155 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Orders -> staging_raw_Orders: 830 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Products -> staging_raw_Products: 77 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Region -> staging_raw_Region: 4 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Shippers -> staging_raw_Shippers: 3 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Suppliers -> staging_raw_Suppliers: 29 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | Territories -> staging_raw_Territories: 53 rows
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | load_staging_tables | succeeded: rows_read=3259, rows_inserted=3259, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Categories | rows_read=8, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Customers | rows_read=91, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Employees | rows_read=9, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_OrderDetails | rows_read=2155, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Orders | rows_read=830, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Products | rows_read=77, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Region | rows_read=4, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Shippers | rows_read=3, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Suppliers | rows_read=29, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | validate_staging_raw_Territories | rows_read=53, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_categories | started (source=staging_raw_Categories, target=DimCategories)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_categories | succeeded: rows_read=8, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_region | started (source=staging_raw_Region, target=DimRegion)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_region | succeeded: rows_read=4, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_shippers | started (source=staging_raw_Shippers, target=DimShippers)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_shippers | succeeded: rows_read=3, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_suppliers | started (source=staging_raw_Suppliers, target=DimSuppliers)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_suppliers | succeeded: rows_read=29, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_territories | started (source=staging_raw_Territories, target=DimTerritories)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_territories | succeeded: rows_read=53, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_employees | started (source=staging_raw_Employees, target=DimEmployees)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_employees | succeeded: rows_read=9, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_customers | started (source=staging_raw_Customers, target=DimCustomers)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_customers | succeeded: rows_read=91, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_products | started (source=staging_raw_Products, target=DimProducts)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_dim_products | succeeded: rows_read=77, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_fact | started (source=staging_raw_OrderDetails, target=FactOrders)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_fact | succeeded: rows_read=2155, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_fact_error | started (source=staging_raw_OrderDetails, target=fact_error)
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | update_fact_error | succeeded: rows_read=2155, rows_inserted=0, rows_updated=0, rows_deleted=0, rows_quarantined=0
+2026-12-16 15:51:46 | INFO     | execution_id=883e7022-da3c-4959-b075-3016be4c1415 | pipeline | Run finished: SUCCESS
